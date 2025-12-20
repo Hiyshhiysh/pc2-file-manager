@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+<link rel="stylesheet" href="{{url_for('static', filename='css/mods.css')}}">
+<script>
+    console.log("why")
+    if (sessionStorage.getItem("forceReload") === "1") {
+        sessionStorage.removeItem("forceReload");
+        window.location.reload();
+    }
+</script>
+
+{% endblock head %}
+
+{% block content %}
+
+<div class="modListHeader">
+    <div>
+        <span id="modCount">{{ mods|length }} Mod{{ '' if mods|length == 1 else 's' }} Installed</span>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='install.png') }}" id="installModBtn" title="Install Mod" width="25" height="25" />
+    </div>
+</div>
+
+<div class="modListContainer">
+
+    {% for mod in mods %}
+        <div class="modBox" data-mod-id="{{ mod['id'] }}">
+            <img src="{{ mod['icon'] }}" width="50px" height="50px">
+            <h2 class = "status-{{ mod['status'] }}">{{ mod['name'] }}</h2>
+        </div>
+    {% endfor %}
+
+</div>
+
+<script src = "/static/js/mod_list.js"></script>
+
+{% endblock content %}

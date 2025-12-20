@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+<link rel="stylesheet" href="{{url_for('static', filename='css/mods.css')}}">
+
+{% endblock head %}
+
+{% block content %}
+
+<div class="modListHeader">
+    <div class="left">
+        <span id="modCount">21 Mods Insatlled</span>
+    </div>
+    <div class="right"></div>
+    
+    <img src="{{ url_for('static', filename='install.png') }}" id="btn_installMod" title="Install Mod" width="30" height="30" onclick="pywebview.api.create_file_dialog()"/>
+</div>
+
+<div class="modListContainer">
+
+    {% for mod in mods %}
+        <div class="modBox" data-mod-id="{{ mod['id'] }}">
+            <img src="{{ mod['icon'] }}" width="50px" height="50px">
+            <h2>{{ mod['name'] }}</h2>
+        </div>
+    {% endfor %}
+
+</div>
+
+<script src = "/static/js/mod_list.js"></script>
+
+{% endblock content %}

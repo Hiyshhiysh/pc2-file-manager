@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/base.css')}}">
+        <link rel="stylesheet" href="{{url_for('static', filename='css/modal.css')}}">
+        {% block head %}
+        {% endblock head %}
+    </head>
+    
+    <body>
+
+        <div class="wrapper">
+            <div class="topbar">
+                <img id="topbarBackBtn"src="/static/back.png" width="30" style="cursor: pointer;"/>
+                <h1 id="topbarTitle">{{title}}</h1>
+            </div>
+            <script src="/static/js/base.js" defer></script>
+            {% block content %}
+            {% endblock content %}
+            <script>
+                if (!document.referrer){
+                    document.getElementById("topbarBackBtn").style.display = "none"
+                }
+            </script>
+            <script src="/static/js/modal.js"></script>
+        </div>
+    </body>
+</html>

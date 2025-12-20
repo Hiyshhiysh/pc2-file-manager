@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{url_for('static', filename='css/settings.css')}}">
+
+<div class="modListHeader">
+    <span id="modCount">21 Mods Insatlled</span>
+    <img src="static/install.png" id="btn_installMod" title="Install Mod" width="30" />
+</div>
+
+<div class="modListContainer">
+
+    <div class="setting">
+        <img src="/static/back.png" width="50px" height="50px">
+        <h2>Switchtracks Unlimited</h2>
+    </div>
+
+</div>
+
+<script src = "/static/js/mod_list.js" />
+
+{% endblock content %}

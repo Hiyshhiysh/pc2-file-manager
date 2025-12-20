@@ -1,0 +1,37 @@
+{% macro confirm_modal(id, title='Confirm') %}
+  <div id="{{ id }}-overlay"
+       class="overlay"
+       data-modal-overlay="{{ id }}"></div>
+
+  <div id="{{ id }}" class="dialog" role="dialog">
+    <h2>{{ title }}</h2>
+
+    <div class="dialog-content">
+      {{ caller() }}
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" data-modal-index="0" class="button">Yes</button>
+      <button type="button" data-modal-index="1" class="button">No</button>
+    </div>
+  </div>
+{% endmacro %}
+
+
+{% macro notification_modal(id, title='Confirm') %}
+  <div id="{{ id }}-overlay"
+       class="overlay"
+       data-modal-overlay="{{ id }}"></div>
+
+  <div id="{{ id }}" class="dialog" role="dialog">
+    <h2>{{ title }}</h2>
+
+    <div class="dialog-content">
+      {{ caller() }}
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" data-modal-index="0" class="button">Ok</button>
+    </div>
+  </div>
+{% endmacro %}

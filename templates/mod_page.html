@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+<link rel="stylesheet" href="{{url_for('static', filename='css/mod_page.css')}}">
+
+{% endblock head %}
+
+{% from "macros/modal.html" import confirm_modal %}
+{% from "macros/modal.html" import notification_modal %}
+
+{% block content %}
+
+{% call confirm_modal('deleteConfirm', title='Delete this mod?') %}
+    <p>This action cannot be undone.</p>
+{% endcall %}
+
+{% call notification_modal('modFixedSuccessNotification', title='Success!') %}
+    <p>The mod has been fixed. If it is still causing issues, idk</p>
+{% endcall %}
+
+{% call notification_modal('operationErrorNotification', title='Operation failed') %}
+    <p>The action could not be completed.</p>
+    <p>If this issue persists, feel free to ask for help on the Coaster Sim Society Discord server - a link can be found on the file manager home page.</p>
+{% endcall %}
+
+<div class="modInfoContainer">
+
+    <div class="modInfoHeader">
+        <div>
+            <h1 class="status-{{ status }}">{{ name }}</h1>
+            {% if details["subtitle"] %}<div><span>{{ details["subtitle"] }}</span></div><br /> {% endif %}
+            {% if details["author"] %}<div><span id="modAuthorLabel">Author: {{ details["author"] }}</span></div>{% endif %}
+            {% if details["version"] %}<div><span id="modAuthorLabel">Version: {{ details["version"] }}</span></div>{% endif %}
+        </div>
+        <img src="{{ icon }}" width="150px" height="150px"/>
+    </div>
+
+    <hr>
+
+    {% if status != "broken" %}
+
+        <div class="modDescription"> 
+            {{ description | safe }}
+        </div>
+
+    {% else %}
+
+        <div class="modBrokenMessage"> 
+            <h2>This mod is broken!</h2>
+            <p>
+                It seems like this mod is corrupted or hasn't been installed correctly. <br />
+                Try pressing the 'Fix' button on the action bar below, this will attempt to fix the mod. <br />
+                If this fails, feel free to ask on the <a href="https://youtube.com">Coaster Sim Society discord server</a> for help there! <br />
+            </p>
+        </div>
+    
+    {% endif %}
+</div>
+
+<div class="modOptions">
+
+    <button id="deleteBtn" class="button button-red">Delete</button>
+    {% if status != "broken" %}
+        <button id="toggleDisableBtn" class="button">{{ "Disable" if status == "enabled" else "Enable" }}</button>
+    {% else %}
+        <button id="fixBtn" class="button">Fix</button>
+    {% endif %}
+    <button id="openFolderBtn" class="button">Open Folder</button>
+
+</div>
+
+
+<script src="/static/js/mod_page.js" data-status = "{{ status }}" data-mod-id = "{{ id }}"></script>
+
+{% endblock content %}
